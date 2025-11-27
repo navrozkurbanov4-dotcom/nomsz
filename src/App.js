@@ -35,25 +35,43 @@ function JobChanger() {
   const [text, setText] = useState("Frontend dasturchi");
 
   return (
-    <div style={{ padding: '20px', border: '1px solid #ccc', margin: '10px' }}>
+    <div style={{ padding: "20px", border: "1px solid #ccc", margin: "10px" }}>
       <h3>3. Kasbni o'zgartirish</h3>
       <p>{text}</p>
-      <button onClick={() => setText("React developer")}>
-        React developer
-      </button>
-      <button onClick={() => setText("JavaScript developer")} style={{ marginLeft: '10px' }}>
+      <button onClick={() => setText("React developer")}>React developer</button>
+      <button onClick={() => setText("JavaScript developer")} style={{ marginLeft: "10px" }}>
         JavaScript developer
       </button>
-    </div>  
+    </div>
   );
 }
 
 function App() {
+  const [salom, setSalom] = useState([
+    { title: "salomlar", id: 1 },
+    { title: "salomlar", id: 2 },
+    { title: "salomlar", id: 3 }
+  ]);
+
+  const handleDelete = (id) => {
+    setSalom((prev) => prev.filter((item) => item.id !== id));
+  };
+
   return (
     <div className="App">
       <MatnKomponent />
       <RangKomponent />
       <JobChanger />
+
+      <div>
+        <h1>Ro'yxat:</h1>
+        {salom.map((sat) => (
+          <div key={sat.id}>
+            <h3>{sat.title}</h3>
+            <button onClick={() => handleDelete(sat.id)}>O'chirish</button>
+          </div>
+        ))}
+      </div>
     </div>
   );
 }
